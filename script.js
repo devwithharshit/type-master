@@ -1,3 +1,5 @@
+const words = ["Welcome", "Goa trip", "Type fast", "Hello world", "Code daily"];
+
 let allLetters = document.querySelectorAll('.letter');
 let inputField = document.querySelector('#input-field');
 
@@ -40,6 +42,11 @@ inputField.addEventListener('input', function() {
 
 const container = document.querySelector("#text");
 
+function getRandomWord() {
+    const index = Math.floor(Math.random() * words.length);
+    return words[index];
+}
+
 function renderText(word) {
     container.innerHTML = "";
     for (const m of word) {
@@ -53,5 +60,5 @@ function renderText(word) {
     allLetters[0].classList.add("current");
 };
 
-renderText("Welcome");
+renderText(getRandomWord());
 
