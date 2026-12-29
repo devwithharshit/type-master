@@ -2,6 +2,10 @@ const words = ["Welcome", "Goa trip", "Type fast", "Hello world", "Code daily"];
 
 let allLetters = document.querySelectorAll('.letter');
 let inputField = document.querySelector('#input-field');
+const timerElement = document.querySelector('#timer');
+let timeLeft = 30;
+let timerId = null;
+
 
 // allLetters[3].classList.add('current');
 // console.log(allLetters[3]);
@@ -14,7 +18,6 @@ let inputField = document.querySelector('#input-field');
 // document.addEventListener('keypress', function(event) {
 //     console.log(event.key);
 // });
-
 
 function updateLetterDetails(input) {
     for (let i = 0; i < allLetters.length; i++) {
@@ -36,8 +39,10 @@ function updateLetterDetails(input) {
 
 inputField.addEventListener('input', function() {
     const inputValue = inputField.value;
-    // console.log(inputValue);
     updateLetterDetails(inputValue);
+    if (timerId === null) {
+        startTimer();
+    }
 });
 
 const container = document.querySelector("#text");
@@ -61,4 +66,14 @@ function renderText(word) {
 };
 
 renderText(getRandomWord());
+
+function startTimer() {
+    timerId = setInterval(() => {
+        timeLeft--;
+        timerElement.textContent = timeLeft;
+        if (timeLeft === 0) {
+            clearInterval(timerId);
+        }
+    }, 1000);
+};
 
