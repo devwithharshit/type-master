@@ -40,6 +40,9 @@ function updateLetterDetails(input) {
 inputField.addEventListener('input', function() {
     const inputValue = inputField.value;
     updateLetterDetails(inputValue);
+    if (inputValue.length === allLetters.length) {
+        endTest();
+    }
     if (timerId === null) {
         startTimer();
     }
@@ -72,8 +75,12 @@ function startTimer() {
         timeLeft--;
         timerElement.textContent = timeLeft;
         if (timeLeft === 0) {
-            clearInterval(timerId);
+            endTest();
         }
     }, 1000);
 };
 
+function endTest() {
+    clearInterval(timerId);
+    inputField.disabled = true;
+}
