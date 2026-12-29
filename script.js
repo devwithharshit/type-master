@@ -84,3 +84,4 @@ function endTest() {
     clearInterval(timerId);
     inputField.disabled = true;
 }
+
