@@ -37,3 +37,21 @@ inputField.addEventListener('input', function() {
     // console.log(inputValue);
     updateLetterDetails(inputValue);
 });
+
+const container = document.querySelector("#text");
+
+function renderText(word) {
+    container.innerHTML = "";
+    for (const m of word) {
+        const span = document.createElement("span");
+        span.textContent = m;
+        span.classList.add("letter");
+        container.appendChild(span);
+    };
+
+    allLetters = document.querySelectorAll(".letter");
+    allLetters[0].classList.add("current");
+};
+
+renderText("Welcome");
+
