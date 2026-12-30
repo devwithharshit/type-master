@@ -1,10 +1,15 @@
 body {
     background: #323437;
+    color: #646669;
+    font-family: "Courier New", monospace;
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 20px;
 }
 
 #timer {
     font-size: 32px;
-    color: white;
+    color: #e2b714;
 }
 
 #text {
@@ -18,26 +23,25 @@ body {
 }
 
 .correct {
-    color: green;
+    color: #d1d0c5;
 }
 
 .incorrect {
-    color: red;
+    color: #ca4754;
 }
 
 .current {
-    text-decoration: underline;
-    text-decoration-color: white;
+    border-left: 2px solid #e2b714;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { border-left-color: transparent; }
 }
 
 #input-field {
-    width: 100%;
-    padding: 12px;
-    font-size: 18px;
-    background: transparent;
-    border: 1px solid #646669;
-    color: #d1d0c5;
-    border-radius: 6px;
+    opacity: 0;
+    position: absolute;
 }
 
 #reset-btn {
@@ -47,14 +51,25 @@ body {
     padding: 8px 20px;
     border-radius: 6px;
     cursor: pointer;
+    display: block;
+    margin: 20px auto;
 }
 
 #reset-btn:hover {
-    border-color: aliceblue;
-    color: white;
+    border-color: #e2b714;
+    color: #e2b714;
 }
 
 #stats {
     font-size: 22px;
     color: #d1d0c5;
+}
+
+h1 {
+    color: #d1d0c5;
+    font-size: 24px;
+}
+
+h1, #timer, #stats {
+    text-align: center;
 }

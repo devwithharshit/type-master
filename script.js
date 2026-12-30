@@ -57,6 +57,7 @@ inputField.addEventListener('input', function() {
 });
 
 const container = document.querySelector("#text");
+container.addEventListener("click", () => inputField.focus());
 
 function getRandomWord() {
     const index = Math.floor(Math.random() * words.length);
@@ -117,3 +118,4 @@ resetBtn.addEventListener("click", () => {
     inputField.focus();
 })
 
+inputField.focus();
