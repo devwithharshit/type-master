@@ -6,6 +6,7 @@ const timerElement = document.querySelector('#timer');
 let timeLeft = 30;
 let timerId = null;
 const stats = document.querySelector('#stats');
+const resetBtn = document.querySelector('#reset-btn');
 
 // allLetters[3].classList.add('current');
 // console.log(allLetters[3]);
@@ -87,7 +88,8 @@ function endTest() {
 
     const correct = document.querySelectorAll(".correct").length;
     const typed = inputField.value.length; ;
-    const seconds = 30 - timeLeft;
+    // const seconds = 30 - timeLeft;
+    const seconds = Math.max(30 - timeLeft, 1);
 
     const wpm = Math.round((correct / 5) / (seconds / 60));
     const accuracy = Math.round((correct / typed) * 100);
@@ -95,3 +97,16 @@ function endTest() {
     stats.textContent = `WPM: ${wpm} | Accuracy: ${accuracy}%`;
 }
 
+resetBtn.addEventListener("click", () => {
+    clearInterval(timerId);
+    timerId = null;
+    timeLeft = 30;
+    timerElement.textContent = timeLeft;
+
+    inputField.value = "";
+    inputField.disabled = false;
+    stats.textContent = "";
+
+    renderText(getRandomWord());
+    inputField.focus();
+})
