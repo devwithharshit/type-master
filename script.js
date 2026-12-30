@@ -1,4 +1,11 @@
-const words = ["Welcome", "Goa trip", "Type fast", "Hello world", "Code daily"];
+const words = [
+    "The quick brown fox jumps over the lazy dog",
+    "Practice makes a person better every day",
+    "I am learning to type without looking at the keys",
+    "The easiest sentence to type is short and simple",
+    "Pack my box with five dozen liquor jugs before noon",
+    "Bright mornings make focused work feel much lighter"
+];
 
 let allLetters = document.querySelectorAll('.letter');
 let inputField = document.querySelector('#input-field');
@@ -110,3 +117,4 @@ resetBtn.addEventListener("click", () => {
     renderText(getRandomWord());
     inputField.focus();
 })
+
