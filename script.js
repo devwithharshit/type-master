@@ -49,7 +49,6 @@ inputField.addEventListener('input', function() {
     const inputValue = inputField.value;
     updateLetterDetails(inputValue);
     if (inputValue.length === allLetters.length) {
-        timeTaken = timeLeft;
         endTest();
     }
     if (timerId === null) {
