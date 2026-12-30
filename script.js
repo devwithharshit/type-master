@@ -5,7 +5,8 @@ let inputField = document.querySelector('#input-field');
 const timerElement = document.querySelector('#timer');
 let timeLeft = 30;
 let timerId = null;
-
+const stats = document.querySelector('#stats');
+let timeTaken = null;
 
 // allLetters[3].classList.add('current');
 // console.log(allLetters[3]);
@@ -41,6 +42,7 @@ inputField.addEventListener('input', function() {
     const inputValue = inputField.value;
     updateLetterDetails(inputValue);
     if (inputValue.length === allLetters.length) {
+        timeTaken = timeLeft;
         endTest();
     }
     if (timerId === null) {
