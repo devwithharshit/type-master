@@ -6,7 +6,6 @@ const timerElement = document.querySelector('#timer');
 let timeLeft = 30;
 let timerId = null;
 const stats = document.querySelector('#stats');
-let timeTaken = null;
 
 // allLetters[3].classList.add('current');
 // console.log(allLetters[3]);
@@ -85,5 +84,14 @@ function startTimer() {
 function endTest() {
     clearInterval(timerId);
     inputField.disabled = true;
+
+    const correct = document.querySelectorAll(".correct").length;
+    const typed = inputField.value.length; ;
+    const seconds = 30 - timeLeft;
+
+    const wpm = Math.round((correct / 5) / (seconds / 60));
+    const accuracy = Math.round((correct / typed) * 100);
+
+    stats.textContent = `WPM: ${wpm} | Accuracy: ${accuracy}%`;
 }
 
