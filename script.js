@@ -8,24 +8,12 @@ const words = [
 ];
 
 let allLetters = document.querySelectorAll('.letter');
-let inputField = document.querySelector('#input-field');
+const inputField = document.querySelector('#input-field');
 const timerElement = document.querySelector('#timer');
 let timeLeft = 30;
 let timerId = null;
 const stats = document.querySelector('#stats');
 const resetBtn = document.querySelector('#reset-btn');
-
-// allLetters[3].classList.add('current');
-// console.log(allLetters[3]);
-// console.log(allLetters);
-
-// document.addEventListener('keydown', function(event) {});
-
-// document.addEventListener('keyup', function(event) {});
-
-// document.addEventListener('keypress', function(event) {
-//     console.log(event.key);
-// });
 
 function updateLetterDetails(input) {
     for (let i = 0; i < allLetters.length; i++) {
@@ -94,8 +82,7 @@ function endTest() {
     inputField.disabled = true;
 
     const correct = document.querySelectorAll(".correct").length;
-    const typed = inputField.value.length; ;
-    // const seconds = 30 - timeLeft;
+    const typed = Math.max(inputField.value.length, 1);
     const seconds = Math.max(30 - timeLeft, 1);
 
     const wpm = Math.round((correct / 5) / (seconds / 60));
@@ -119,3 +106,4 @@ resetBtn.addEventListener("click", () => {
 })
 
 inputField.focus();
+
